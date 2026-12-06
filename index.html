@@ -12,7 +12,13 @@
         Sahana Arulanandam | Robotics Portfolio
     </title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- CACHE VERSION: change this one value before every git push. -->
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+    <script>window.SITE_VERSION = "1";</script>
+    <script>
+        document.write('<link rel="stylesheet" href="style.css?v=' + window.SITE_VERSION + '">');
+    </script>
+    <noscript><link rel="stylesheet" href="style.css"></noscript>
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -80,15 +86,15 @@
 
             </div>
 
-            <!-- CV BUTTON -->
+            <!-- RESUME BUTTON -->
 
             <div class="sidebar-buttons">
 
-                <a href="assets/Sahana_Arulanandam_CV.pdf"
+                <a href="assets/sahana_updated_resume.pdf"
                    class="primary-button"
                    download>
 
-                    Download CV
+                    Download Resume
 
                 </a>
 
@@ -108,10 +114,6 @@
                 Projects
             </a>
 
-            <a href="#publications">
-                Publications
-            </a>
-
             <a href="#contact">
                 Contact
             </a>
@@ -129,6 +131,10 @@
         <!-- =====================================
              ABOUT
         ====================================== -->
+
+        <p class="viewing-note">
+            Best viewed on a laptop or desktop browser at 100% (default) zoom.
+        </p>
 
         <section id="about"
                  class="content-section">
@@ -155,7 +161,7 @@ I work on autonomous robotics systems with a focus on ROS 2 navigation, robot si
 
                 <p>
 
-My technical interests include autonomous mobile robot navigation, local planner benchmarking, decentralized swarm coordination, digital twins, embedded communication systems, and physics-based simulation environments using Gazebo Harmonic and PyBullet.
+My technical interests include autonomous mobile robot navigation, local planner benchmarking, decentralized swarm coordination, digital twins, embedded communication systems, and physics-based simulation environments using Gazebo Harmonic.
 
                 </p>
 
@@ -171,7 +177,6 @@ I currently serve as the Student Chair of the IEEE Robotics and Automation Socie
 
                     <span>ROS 2 Jazzy</span>
 <span>Gazebo Harmonic</span>
-<span>PyBullet</span>
 <span>Nav2</span>
 <span>SLAM</span>
 <span>LiDAR Integration</span>
@@ -181,7 +186,6 @@ I currently serve as the Student Chair of the IEEE Robotics and Automation Socie
 <span>Python</span>
 <span>C++</span>
 <span>Linux / Ubuntu</span>
-<span>MATLAB & Simulink</span>
 <span>URDF Modelling</span>
 <span>Differential Drive Navigation</span>
 <span>Embedded Systems</span>
@@ -256,7 +260,7 @@ Developed a ROS 2 Jazzy and Gazebo Harmonic based autonomous mobile robot platfo
 
                     <!-- THUMBNAILS -->
 
-                    <div class="project-media-row">
+                    <div class="project-media-row has-hint">
 
                         <img src="assets/amr map.jpeg"
                              class="media-thumb"
@@ -277,8 +281,11 @@ Developed a ROS 2 Jazzy and Gazebo Harmonic based autonomous mobile robot platfo
                         <img src="assets/amr_mobile_dashboard.jpeg"
                              class="media-thumb"
                              data-preview="assets/amr_mobile_dashboard.jpeg">
-              
-                      
+
+                        <span class="media-hint">
+                            Hover over a thumbnail to preview the image.<br>
+                            Click to open it larger; click outside it to close.
+                        </span>
 
                     </div>
 
@@ -324,7 +331,7 @@ Developed a ROS 2 Jazzy and Gazebo Harmonic based autonomous mobile robot platfo
 
                     <!-- THUMBNAILS -->
 
-                    <div class="project-media-row">
+                    <div class="project-media-row has-hint">
 
                         <img src="assets/swarm 1.jpeg"
                              class="media-thumb"
@@ -334,21 +341,138 @@ Developed a ROS 2 Jazzy and Gazebo Harmonic based autonomous mobile robot platfo
                              class="media-thumb"
                              data-preview="assets/swarm 2.jpeg">
 
+                        <span class="media-hint">
+                            Hover over a thumbnail to preview the image.<br>
+                            Click to open it larger; click outside it to close.
+                        </span>
+
                     </div>
 
                 </div>
 
-                <!-- FEATURED PROJECT -->
+                <!-- PROJECT 3 -->
 
-                <div class="project-card featured-project">
+                <div class="project-card">
 
                     <span class="project-label">
-                        Personal Project - In Progress
+                        Autonomous Driving / OSM Navigation
                     </span>
 
                     <h3>
-                        Physics-Based Robotic Manipulator Simulation using PyBullet and MoveIt 
+                        OSM-Based Map-Aware Outdoor Navigation
                     </h3>
+
+                    <p>
+
+                        Built a ROS 2 pipeline in which a differential-drive robot localizes itself on an OpenStreetMap road network, plans a route through the road graph, and follows it with Nav2 using LiDAR and camera-based perception. Tested in Gazebo simulation and on a Clearpath Husky.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Implemented OSM map matching that snaps global odometry onto the road network, and an A* route planner over connected road segments with off-route detection and replanning.
+                        </li>
+
+                        <li>
+                            Developed custom Nav2 planner, goal checker, behavior-tree and costmap plugins that follow OSM route guidance.
+                        </li>
+
+                        <li>
+                            Fused YOLO-based road segmentation from a depth camera with LiDAR ground segmentation to build drivable-area and obstacle costmaps.
+                        </li>
+
+                        <li>
+                            Validated straight-line following, obstacle avoidance and 90-degree turns in simulation, then on the Clearpath Husky.
+                        </li>
+
+                    </ul>
+
+                    <!-- THUMBNAILS (hover to play video) -->
+
+                    <div class="project-media-row has-hint">
+
+                        <img src="assets/videos/osm-video2.jpg"
+                             class="media-thumb"
+                             data-video="assets/videos/osm-video2.mp4">
+
+                        <img src="assets/videos/osm-straight.jpg"
+                             class="media-thumb"
+                             data-video="assets/videos/osm-straight.mp4">
+
+                        <img src="assets/videos/osm-obstacle.jpg"
+                             class="media-thumb"
+                             data-video="assets/videos/osm-obstacle.mp4">
+
+                        <img src="assets/videos/osm-husky.jpg"
+                             class="media-thumb"
+                             data-video="assets/videos/osm-husky.mp4">
+
+
+                        <span class="media-hint">
+                            Hover over a thumbnail to preview the video.<br>
+                            Click to open it larger; click outside it to close.<br>
+                            Videos are sped up to meet GitHub's size limits.
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- PROJECT 4 -->
+
+                <div class="project-card">
+
+                    <span class="project-label">
+                        Industrial Automation / Simulation
+                    </span>
+
+                    <h3>
+                        Autonomous CNC Manufacturing Cell
+                    </h3>
+
+                    <p>
+
+                        Built an autonomous CNC cell in simulation integrating LinuxCNC, ROS 2 Jazzy, Nav2 and Gazebo Harmonic, where a mobile robot fetches stock, loads a CNC mill, and the part is probed, machined and inspected.
+
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Integrated LinuxCNC with ROS 2 through an HTTP gateway and bridge that validates G-code and confirms commands by reading controller state back.
+                        </li>
+
+                        <li>
+                            Implemented AMR navigation and precision docking with Nav2, plus interlocked part transfer to the CNC.
+                        </li>
+
+                        <li>
+                            Added workpiece localization, touch probing, inspection and bounded cutter-radius feedback correction.
+                        </li>
+
+                        <li>
+                            Built an orchestration state machine with 11 injectable fault scenarios, bounded retries, and escalation to a human operator.
+                        </li>
+
+                    </ul>
+
+                    <!-- THUMBNAILS (hover to play video) -->
+
+                    <div class="project-media-row has-hint">
+
+                        <img src="assets/videos/cnc-demo.jpg"
+                             class="media-thumb"
+                             data-video="assets/videos/cnc-demo.mp4">
+
+
+                        <span class="media-hint">
+                            Hover over a thumbnail to preview the video.<br>
+                            Click to open it larger; click outside it to close.<br>
+                            Videos are sped up to meet GitHub's size limits.
+                        </span>
+
+                    </div>
 
                 </div>
 
@@ -393,29 +517,29 @@ Developed a ROS 2 Jazzy and Gazebo Harmonic based autonomous mobile robot platfo
             </div>
 
             <span class="experience-date">
-                Ongoing
+                June - November 2026
             </span>
 
         </div>
 
         <p class="experience-description">
 
-Developing autonomous navigation and perception systems for self-driving mobile robots using ROS 2, OpenStreetMap, and multi-sensor fusion for outdoor autonomous navigation.
+Developed autonomous navigation and perception systems for self-driving mobile robots using ROS 2, OpenStreetMap, and multi-sensor fusion for outdoor autonomous navigation. The full stack was tested in simulation and on a Clearpath Husky.
 
         </p>
 
         <ul class="experience-list">
 
             <li>
-                Developing map-aware navigation using OpenStreetMap (OSM) and real-time road perception for autonomous mobile robots.
+                Developed map-aware navigation using OpenStreetMap (OSM) and real-time road perception for autonomous mobile robots.
             </li>
 
             <li>
-                Integrating 3D LiDAR, depth cameras, localization, and sensor fusion for robust perception and navigation.
+                Integrated 3D LiDAR, depth cameras, localization, and sensor fusion for robust perception and navigation.
             </li>
 
             <li>
-                Developing and validating semantic road association and navigation algorithms for autonomous mobile robots in complex outdoor environments.
+                Developed and validated semantic road association and navigation algorithms, and tested the stack on the Clearpath Husky in outdoor environments.
             </li>
 
         </ul>
@@ -441,7 +565,7 @@ Developing autonomous navigation and perception systems for self-driving mobile 
             </div>
 
             <span class="experience-date">
-                2024
+                May 2024
             </span>
 
         </div>
@@ -476,63 +600,6 @@ Developing autonomous navigation and perception systems for self-driving mobile 
 </section>
 
         <!-- =====================================
-             PUBLICATIONS
-        ====================================== -->
-
-        <section id="publications"
-                 class="content-section">
-
-            <div class="section-heading">
-
-                <p class="section-tag">
-                    PUBLICATIONS
-                </p>
-
-                <h2>
-                    Research Publications
-                </h2>
-
-            </div>
-
-            <!-- PAPER 1 -->
-
-            <div class="publication-card">
-
-                <h3>
-
-                    Design and Implementation of
-                    Hand-Gesture Controlled Robotic Arm
-                    using Smart Gloves and Machine Learning
-
-                </h3>
-
-                <p>
-                    Conference Paper — DSI-DMMES 2026
-                </p>
-
-            </div>
-            
-            <!-- PAPER 3 -->
-
-            <div class="publication-card">
-
-                <h3>
-
-                    Hybrid Communication and
-                    Digital Twin Integration
-                    for Autonomous Mobility
-
-                </h3>
-
-                <p>
-                    Conference Poster — ICVTTS 2025
-                </p>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
              CONTACT
         ====================================== -->
 
@@ -555,8 +622,8 @@ Developing autonomous navigation and perception systems for self-driving mobile 
             
 <p class="contact-text">
 
-        Open to robotics, autonomous systems,
-        simulation, embedded systems opportunities,
+        Open to robotics internships, as well as autonomous systems,
+        simulation, and embedded systems opportunities,
         research collaborations,
         and technical discussions.
 
@@ -587,9 +654,23 @@ Developing autonomous navigation and perception systems for self-driving mobile 
          src=""
          alt="Preview">
 
+    <video id="previewVideo"
+           muted
+           loop
+           playsinline
+           preload="none"></video>
+
 </div>
 
-<script src="script.js"></script>
+<div class="video-lightbox" id="videoLightbox" aria-hidden="true">
+    <img id="lightboxImage" src="" alt="Enlarged preview">
+    <video id="lightboxVideo" controls loop playsinline preload="none"></video>
+</div>
+
+<script>
+    document.write('<script src="script.js?v=' + window.SITE_VERSION + '"><\/script>');
+</script>
+<noscript><script src="script.js"></script></noscript>
 
 </body>
 

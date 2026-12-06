@@ -144,7 +144,7 @@ body {
 }
 
 .profile-row::after {
-  content: "Currently - 7th Semester";
+  content: "Currently - Final Semester";
   position: absolute;
   top: 5px;
   right: 8px;
@@ -561,11 +561,26 @@ body {
   opacity: 1;
 }
 
-.floating-preview img {
+.floating-preview img,
+.floating-preview video {
   width: 100%;
   border: 2px solid var(--accent-blue);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
   background: var(--bg-panel);
+}
+
+.floating-preview video {
+  display: none;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.floating-preview.is-video img {
+  display: none;
+}
+
+.floating-preview.is-video video {
+  display: block;
 }
 
 /* ==========================================================================
@@ -602,5 +617,72 @@ body {
   .experience-header {
     flex-direction: column;
     gap: 0.65rem;
+  }
+}
+
+/* ==========================================================================
+   VIEWING NOTE, MEDIA HINT, VIDEO LIGHTBOX
+   ========================================================================== */
+
+.viewing-note {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.2px;
+}
+
+.project-media-row.has-hint {
+  align-items: center;
+}
+
+.media-hint {
+  margin-left: auto;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: right;
+  max-width: 260px;
+}
+
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 5, 9, 0.88);
+  cursor: zoom-out;
+}
+
+.video-lightbox img,
+.video-lightbox video {
+  display: none;
+}
+
+.video-lightbox.show-image img,
+.video-lightbox.show-video video {
+  display: block;
+}
+
+.video-lightbox.open {
+  display: flex;
+}
+
+.video-lightbox img,
+.video-lightbox video {
+  max-width: 92vw;
+  max-height: 88vh;
+  border: 2px solid var(--accent-blue);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  background: #000;
+  cursor: default;
+}
+
+@media (max-width: 650px) {
+  .media-hint {
+    margin-left: 0;
+    text-align: left;
+    max-width: none;
   }
 }
