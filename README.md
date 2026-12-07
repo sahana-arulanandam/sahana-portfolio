@@ -1,6 +1,6 @@
 # Hi, I'm Sahana.
 
-I'm a final-year Robotics and Mechatronics Engineering student at Christ University, currently interning at AIRL, IISc Bangalore.
+I'm a final-year Robotics and Mechatronics Engineering student at Christ University.
 
 I like building autonomous robots and spend most of my time working with ROS 2, C++, Python, LiDARs, cameras, maps, and occasionally wondering why my transforms are upside down.
 
