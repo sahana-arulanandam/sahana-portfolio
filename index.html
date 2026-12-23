@@ -14,7 +14,7 @@
 
     <!-- CACHE VERSION: change this one value before every git push. -->
     <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-    <script>window.SITE_VERSION = "5";</script>
+    <script>window.SITE_VERSION = "6";</script>
     <script>
         document.write('<link rel="stylesheet" href="style.css?v=' + window.SITE_VERSION + '">');
     </script>
@@ -383,63 +383,6 @@ Developed a ROS 2 Jazzy and Gazebo Harmonic based autonomous mobile robot platfo
                         <img src="assets/videos/osm-husky.jpg"
                              class="media-thumb"
                              data-video="assets/videos/osm-husky.mp4">
-
-
-                        <span class="media-hint">
-                            Hover over a thumbnail to preview the video.<br>
-                            Click to open it larger; click outside it to close.<br>
-                            Videos are sped up to meet GitHub's size limits.
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <!-- PROJECT 4 -->
-
-                <div class="project-card">
-
-                    <span class="project-label">
-                        Industrial Automation / Simulation
-                    </span>
-
-                    <h3>
-                        Autonomous CNC Manufacturing Cell
-                    </h3>
-
-                    <p>
-
-                        Built an autonomous CNC cell in simulation integrating LinuxCNC, ROS 2 Jazzy, Nav2 and Gazebo Harmonic, where a mobile robot fetches stock, loads a CNC mill, and the part is probed, machined and inspected.
-
-                    </p>
-
-                    <ul>
-
-                        <li>
-                            Integrated LinuxCNC with ROS 2 through an HTTP gateway and bridge that validates G-code and confirms commands by reading controller state back.
-                        </li>
-
-                        <li>
-                            Implemented AMR navigation and precision docking with Nav2, plus interlocked part transfer to the CNC.
-                        </li>
-
-                        <li>
-                            Added workpiece localization, touch probing, inspection and bounded cutter-radius feedback correction.
-                        </li>
-
-                        <li>
-                            Built an orchestration state machine with 11 injectable fault scenarios, bounded retries, and escalation to a human operator.
-                        </li>
-
-                    </ul>
-
-                    <!-- THUMBNAILS (hover to play video) -->
-
-                    <div class="project-media-row has-hint">
-
-                        <img src="assets/videos/cnc-demo.jpg"
-                             class="media-thumb"
-                             data-video="assets/videos/cnc-demo.mp4">
 
 
                         <span class="media-hint">
